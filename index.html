@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Cam Kết Thuế TNCN — VIN HR</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;padding:12px;font-size:14px;}
+h1{font-size:17px;font-weight:700;color:#1a1a2e;margin-bottom:2px;}
+.sub{font-size:12px;color:#666;margin-bottom:14px;}
+.tabs{display:flex;gap:6px;margin-bottom:14px;}
+.tab{flex:1;padding:9px 4px;font-size:12px;border:1px solid #ccc;border-radius:8px;background:#f0f0f0;color:#555;text-align:center;cursor:pointer;font-family:inherit;}
+.tab.active{border-color:#185FA5;background:#deeaf8;color:#0C447C;font-weight:700;}
+.panel{display:none;}.panel.active{display:block;}
+.card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 6px rgba(0,0,0,.1);margin-bottom:12px;}
+#vid-wrap{position:relative;width:100%;max-width:360px;margin:0 auto 12px;border-radius:10px;overflow:hidden;background:#111;}
+#vid{width:100%;display:block;}
+.corners{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:170px;height:170px;pointer-events:none;}
+.corner{position:absolute;width:22px;height:22px;border-color:#00BFFF;border-style:solid;}
+.tl{top:0;left:0;border-width:3px 0 0 3px;}
+.tr{top:0;right:0;border-width:3px 3px 0 0;}
+.bl{bottom:0;left:0;border-width:0 0 3px 3px;}
+.br{bottom:0;right:0;border-width:0 3px 3px 0;}
+#scan-msg{font-size:13px;color:#444;margin-bottom:10px;text-align:center;line-height:1.6;}
+.brow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+.btn-p{background:#185FA5;color:#fff;border:none;border-radius:8px;padding:11px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+.btn-s{background:#fff;color:#333;border:1px solid #bbb;border-radius:8px;padding:11px 20px;font-size:13px;cursor:pointer;font-family:inherit;}
+.btn-g{background:#34a853;color:#fff;border:none;border-radius:8px;padding:11px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+.btn-g:disabled{background:#aaa;cursor:not-allowed;}
+.alert{border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:10px;display:none;line-height:1.5;}
+.alert-ok{background:#eaf3de;border:1px solid #a8d08d;color:#2e6b1a;}
+.alert-err{background:#fde9e9;border:1px solid #f4a9a8;color:#a81a1a;}
+.note{background:#e6f1fb;border:1px solid #9bc2e6;border-radius:8px;padding:10px 12px;font-size:12px;color:#0c447c;margin-bottom:12px;}
+.frow{margin-bottom:10px;}
+.frow label{font-size:12px;color:#555;display:block;margin-bottom:3px;font-weight:600;}
+.frow input{width:100%;padding:9px 10px;border:1px solid #ccc;border-radius:8px;font-size:14px;font-family:inherit;background:#fff;}
+.doc{padding:18px 16px;font-family:'Times New Roman',Times,serif;color:#000;font-size:13px;line-height:1.65;}
+.mau-badge{border:1px solid #000;padding:4px 6px;font-size:10px;text-align:center;line-height:1.4;float:right;max-width:140px;margin-left:6px;}
+.mau-badge strong{display:block;font-size:11px;}
+.doc-qh{text-align:center;font-weight:bold;font-size:13px;text-transform:uppercase;margin-top:4px;}
+.doc-dl{text-align:center;font-weight:bold;font-size:13px;text-decoration:underline;}
+.doc-title{text-align:center;font-weight:bold;font-size:14px;text-transform:uppercase;margin:12px 0 3px;}
+.doc-sub{text-align:center;font-size:11px;margin-bottom:11px;}
+.doc-kinh{text-indent:1.5em;margin-bottom:9px;font-size:13px;}
+.doc-p{text-indent:1.5em;margin-bottom:7px;text-align:justify;font-size:13px;}
+.mst-row{display:flex;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:3px;}
+.mst-label{font-size:13px;white-space:nowrap;padding-left:1.5em;}
+.mst-cells{display:flex;}
+.mst-cell{width:22px;height:24px;border:1px solid #000;border-left:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;}
+.mst-cell:first-child{border-left:1px solid #000;}
+.mst-gap{width:8px;}
+.doc-sign{margin-top:14px;text-align:right;font-size:13px;}
+.doc-sign-blank{margin-top:38px;}
+.doc-note{font-size:11px;margin-top:12px;border-top:1px solid #ddd;padding-top:8px;line-height:1.7;}
+.calc-tbl{display:flex;flex-wrap:wrap;gap:0;margin-top:4px;justify-content:center;}
+.calc-tbl span{padding:3px 6px;font-size:10px;font-style:italic;border:0.5px solid #ccc;}
+.empty-ph{color:#bbb;font-style:italic;}
+.status-bar{padding:10px 14px;display:flex;gap:8px;border-top:1px solid #eee;flex-wrap:wrap;}
+.status-bar button{flex:1;min-width:100px;padding:10px;font-size:13px;font-family:inherit;border-radius:8px;cursor:pointer;font-weight:600;}
+.progress{height:4px;background:#e0e0e0;border-radius:2px;overflow:hidden;display:none;margin:0 14px 10px;}
+.progress-bar{height:100%;background:#34a853;width:0;transition:width .3s;}
+.setup-box{background:#fffbe6;border:1px solid #ffe082;border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:12px;color:#7a5800;line-height:1.6;}
+</style>
+</head>
+<body>
+
+<h1>📋 Cam Kết Thuế TNCN</h1>
+<p class="sub">VIN HR · Mẫu 08/CK-TNCN · Quét CCCD → Lưu Drive chung</p>
+
+<div class="tabs">
+  <div class="tab active" onclick="sw('scan')">📷 Quét CCCD</div>
+  <div class="tab" onclick="sw('manual')">⌨️ Nhập tay</div>
+  <div class="tab" onclick="sw('doc')">📄 Mẫu & Lưu</div>
+</div>
+
+<!-- SCAN -->
+<div id="panel-scan" class="panel active">
+  <div class="card" style="text-align:center;">
+    <div id="vid-wrap" style="display:none;">
+      <video id="vid" autoplay playsinline muted></video>
+      <div class="corners"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div></div>
+    </div>
+    <p id="scan-msg">Nhấn <strong>Bật camera</strong> rồi hướng vào QR mặt sau CCCD</p>
+    <div id="alert-scan-ok" class="alert alert-ok"></div>
+    <div id="alert-scan-err" class="alert alert-err"></div>
+    <div class="brow">
+      <button class="btn-p" id="btn-cam" onclick="startCam()">📷 Bật camera</button>
+      <button class="btn-s" id="btn-stop" style="display:none;" onclick="stopCam()">⏹ Dừng</button>
+      <button class="btn-s" onclick="loadDemo()">🧪 Mẫu thử</button>
+    </div>
+  </div>
+</div>
+
+<!-- MANUAL -->
+<div id="panel-manual" class="panel">
+  <div class="card">
+    <div class="note">ℹ️ Mã số thuế = 12 chữ số CCCD (không dấu cách)</div>
+    <div class="frow"><label>Họ và tên (IN HOA)</label><input id="m-name" type="text" placeholder="NGUYỄN VĂN A" autocapitalize="characters"></div>
+    <div class="frow"><label>Số CCCD — 12 số</label><input id="m-cccd" type="tel" placeholder="079300012345" maxlength="12" inputmode="numeric"></div>
+    <div class="frow"><label>Ngày sinh</label><input id="m-dob" type="text" placeholder="15/03/1990"></div>
+    <div class="frow"><label>Địa chỉ cư trú</label><input id="m-addr" type="text" placeholder="123 Đường ABC, Quận 1, TP.HCM"></div>
+    <div class="brow"><button class="btn-p" onclick="applyManual()">Xem & Lưu mẫu →</button></div>
+  </div>
+</div>
+
+<!-- DOC -->
+<div id="panel-doc" class="panel">
+  <div class="card" style="padding:0;overflow:hidden;">
+    <div class="doc" id="doc-out">
+      <div>
+        <div class="mau-badge">Mẫu số: <strong>08/CK-TNCN</strong><span style="font-size:9px;display:block;">(Ban hành kèm theo TT<br>80/2021/TT-BTC ngày<br>29/9/2021 BTC)</span></div>
+        <div class="doc-qh">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+        <div class="doc-dl">Độc lập - Tự do - Hạnh phúc</div>
+      </div>
+      <div style="clear:both;"></div>
+      <div class="doc-title">BẢN CAM KẾT</div>
+      <div class="doc-sub">(Áp dụng khi cá nhân nhận thu nhập và ước tính tổng thu nhập trong năm dương lịch chưa đến mức chịu thuế TNCN)</div>
+      <div class="doc-kinh">Kính gửi: Công Ty Cổ Phần Phát Triển Nguồn Nhân Lực VIN HR</div>
+      <div class="doc-p">1. Tên tôi là: <span id="d-name" class="empty-ph">……………………………………………………………</span></div>
+      <div class="mst-row">
+        <span class="mst-label">2. Mã số thuế:</span>
+        <div class="mst-cells" id="d-mst"></div>
+      </div>
+      <div class="doc-p">3. Địa chỉ cư trú: <span id="d-addr" class="empty-ph">…………………………………………………………...</span></div>
+      <div class="doc-p">Tôi cam kết rằng, năm <span id="d-year" class="empty-ph">……..…</span> tôi có tổng thu nhập từ tiền lương, tiền công thuộc diện phải khấu trừ thuế theo tỷ lệ 10%, nhưng theo ước tính tổng thu nhập trong năm của tôi không quá ..........(*) triệu đồng (ghi bằng chữ…….............................................………) chưa đến mức phải nộp thuế TNCN. Vì vậy, tôi đề nghị Công Ty Cổ Phần Phát Triển Nguồn Nhân Lực VIN HR căn cứ vào bản cam kết này để không khấu trừ thuế TNCN khi trả thu nhập cho tôi.</div>
+      <div class="doc-p">Tôi chịu trách nhiệm trước pháp luật về những số liệu đã khai./.</div>
+      <div class="doc-sign">
+        <div id="d-date" style="font-style:italic;"><em>…., ngày … tháng … năm …</em></div>
+        <div style="font-weight:bold;margin-top:3px;">CÁ NHÂN CAM KẾT</div>
+        <div style="font-style:italic;font-size:12px;"><em>(Ký, ghi rõ họ tên)</em></div>
+        <div class="doc-sign-blank" id="d-sign"><span class="empty-ph">……………………</span></div>
+      </div>
+      <div class="doc-note">
+        <em><strong>Ghi chú:</strong> (*) Số tiền khai tại mục này được xác định bằng mức giảm trừ gia cảnh tính trong năm:</em><br>
+        <em style="margin-left:1em;">- Không có người phụ thuộc: <strong>11</strong> tr × 12 tháng = <strong>132</strong> triệu đồng.</em><br>
+        <em style="margin-left:1em;">- Có 01 người phụ thuộc nuôi dưỡng 10 tháng:</em>
+        <div class="calc-tbl">
+          <span>Số tiền khai</span><span>=</span><span><strong>132</strong> tr</span><span>+</span><span><strong>4,4</strong> tr</span><span>×</span><span>10 tháng</span><span>=</span><span><strong>176</strong> tr</span>
+        </div>
+      </div>
+    </div>
+    <div class="status-bar">
+      <button class="btn-g" id="btn-drive" onclick="saveToDrive()" disabled>☁️ Lưu lên Drive</button>
+      <button class="btn-s" onclick="clearDoc()">🗑️</button>
+    </div>
+    <div id="alert-drive-ok" class="alert alert-ok" style="margin:0 12px 12px;"></div>
+    <div id="alert-drive-err" class="alert alert-err" style="margin:0 12px 12px;"></div>
+    <div class="progress" id="progress"><div class="progress-bar" id="progress-bar"></div></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsqr/1.4.0/jsQR.min.js"></script>
+<script>
+// ⚠️ DÁN LINK WEB APP CỦA BẠN VÀO ĐÂY (kết thúc bằng /exec)
+var WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyAhp4Dtoqgx19t0mzjPhyl8gc7IOv4ojgud8cIrAKM6IE09NTWsluD7PMtjd50POM/exec';
+
+var stream=null, scanning=false, raf=null, curData={};
+
+function sw(t){
+  var tabs=['scan','manual','doc'];
+  document.querySelectorAll('.tab').forEach(function(el,i){el.classList.toggle('active',tabs[i]===t);});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('panel-'+t).classList.add('active');
+}
+
+function parseQR(s){
+  var p=s.split('|');
+  if(p.length<6)return null;
+  return{cccd:p[0]||'',name:p[2]||'',dob:p[3]||'',addr:p[5]||''};
+}
+function startCam(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    showAlert('scan-err','Trình duyệt không hỗ trợ camera. Dùng Chrome (Android) hoặc Safari (iPhone).');
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}}})
+  .then(function(s){
+    stream=s;
+    var v=document.getElementById('vid');
+    v.srcObject=s;
+    document.getElementById('vid-wrap').style.display='block';
+    document.getElementById('btn-cam').style.display='none';
+    document.getElementById('btn-stop').style.display='inline-block';
+    document.getElementById('scan-msg').innerHTML='<strong>Đang quét...</strong> Hướng camera vào QR mặt sau CCCD';
+    scanning=true;
+    v.onloadedmetadata=function(){v.play();scanLoop();};
+  })
+  .catch(function(e){
+    showAlert('scan-err','Không mở được camera: '+e.message+'. Hãy cho phép quyền camera rồi thử lại.');
+  });
+}
+function scanLoop(){
+  if(!scanning)return;
+  var v=document.getElementById('vid');
+  if(v.readyState===v.HAVE_ENOUGH_DATA){
+    var c=document.createElement('canvas');
+    c.width=v.videoWidth;c.height=v.videoHeight;
+    c.getContext('2d').drawImage(v,0,0);
+    var img=c.getContext('2d').getImageData(0,0,c.width,c.height);
+    var code=jsQR(img.data,img.width,img.height);
+    if(code){var d=parseQR(code.data);if(d){curData=d;fillDoc(d);stopCam();showAlert('scan-ok','✅ Quét thành công: '+d.name+'  |  CCCD: '+d.cccd);setTimeout(function(){sw('doc');},1000);return;}}
+  }
+  raf=requestAnimationFrame(scanLoop);
+}
+function stopCam(){
+  scanning=false;
+  if(raf)cancelAnimationFrame(raf);
+  if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}
+  document.getElementById('vid-wrap').style.display='none';
+  document.getElementById('btn-cam').style.display='inline-block';
+  document.getElementById('btn-stop').style.display='none';
+}
+function loadDemo(){
+  curData={cccd:'079300012345',name:'NGUYỄN VĂN THẾ',dob:'15/03/1990',addr:'123 Đường Lê Lợi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh'};
+  fillDoc(curData);
+  showAlert('scan-ok','✅ Đã tải dữ liệu mẫu — vào tab Mẫu & Lưu để xem.');
+  setTimeout(function(){sw('doc');},800);
+}
+
+function applyManual(){
+  curData={
+    cccd:document.getElementById('m-cccd').value.trim(),
+    name:document.getElementById('m-name').value.trim().toUpperCase(),
+    dob:document.getElementById('m-dob').value.trim(),
+    addr:document.getElementById('m-addr').value.trim()
+  };
+  fillDoc(curData);sw('doc');
+}
+
+function renderMST(cccd){
+  var g=document.getElementById('d-mst');
+  var d=(cccd||'').padEnd(12,' ');
+  var h='';
+  for(var i=0;i<9;i++)h+='<div class="mst-cell">'+(d[i]&&d[i]!=' '?d[i]:'')+'</div>';
+  h+='<div class="mst-gap"></div>';
+  for(var i=9;i<12;i++)h+='<div class="mst-cell">'+(d[i]&&d[i]!=' '?d[i]:'')+'</div>';
+  g.innerHTML=h;
+}
+function fillDoc(d){
+  document.getElementById('d-name').innerHTML=d.name?'<strong>'+escHtml(d.name)+'</strong>':'<span class="empty-ph">……………………………………………………………</span>';
+  document.getElementById('d-addr').innerHTML=d.addr?escHtml(d.addr):'<span class="empty-ph">…………………………………………………………...</span>';
+  renderMST(d.cccd||'');
+  var now=new Date();
+  document.getElementById('d-year').innerHTML='<strong>'+now.getFullYear()+'</strong>';
+  document.getElementById('d-date').innerHTML='<em>TP. Hồ Chí Minh, ngày '+now.getDate()+' tháng '+(now.getMonth()+1)+' năm '+now.getFullYear()+'</em>';
+  document.getElementById('d-sign').innerHTML=d.name?'<strong>'+escHtml(d.name)+'</strong>':'<span class="empty-ph">……………………</span>';
+  document.getElementById('btn-drive').disabled=false;
+}
+function clearDoc(){
+  curData={};
+  document.getElementById('d-name').innerHTML='<span class="empty-ph">……………………………………………………………</span>';
+  document.getElementById('d-addr').innerHTML='<span class="empty-ph">…………………………………………………………...</span>';
+  document.getElementById('d-year').innerHTML='<span class="empty-ph">……..…</span>';
+  document.getElementById('d-date').innerHTML='<em>…., ngày … tháng … năm …</em>';
+  document.getElementById('d-sign').innerHTML='<span class="empty-ph">……………………</span>';
+  renderMST('');
+  document.getElementById('btn-drive').disabled=true;
+  hideAlert('drive-ok');hideAlert('drive-err');
+}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function showAlert(id,msg){var el=document.getElementById('alert-'+id);el.innerHTML=msg;el.style.display='block';}
+function hideAlert(id){var el=document.getElementById('alert-'+id);if(el)el.style.display='none';}
+function showProgress(pct){var p=document.getElementById('progress');p.style.display='block';document.getElementById('progress-bar').style.width=pct+'%';}
+function hideProgress(){document.getElementById('progress').style.display='none';}
+
+function slugName(name){
+  return name
+    .replace(/à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ/gi,'a')
+    .replace(/è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ/gi,'e')
+    .replace(/ì|í|ị|ỉ|ĩ/gi,'i')
+    .replace(/ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ/gi,'o')
+    .replace(/ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ/gi,'u')
+    .replace(/ỳ|ý|ỵ|ỷ|ỹ/gi,'y')
+    .replace(/đ/gi,'d')
+    .replace(/[^a-zA-Z0-9\s]/g,'')
+    .trim().replace(/\s+/g,'_').toUpperCase();
+}
+
+async function saveToDrive(){
+  if(WEBAPP_URL.indexOf('DÁN_LINK') !== -1){
+    showAlert('drive-err','⚠️ Chưa cấu hình link Web App. Liên hệ admin để dán link Apps Script vào file này.');
+    return;
+  }
+  if(!curData||!curData.name){showAlert('drive-err','Chưa có dữ liệu. Hãy quét CCCD hoặc nhập tay trước.');return;}
+
+  hideAlert('drive-ok');hideAlert('drive-err');
+  showProgress(15);
+  document.getElementById('btn-drive').disabled=true;
+  document.getElementById('btn-drive').textContent='Đang lưu...';
+
+  try{
+    var docHtml=document.getElementById('doc-out').innerHTML;
+    var now=new Date();
+    var dd=String(now.getDate()).padStart(2,'0');
+    var mm=String(now.getMonth()+1).padStart(2,'0');
+    var yyyy=now.getFullYear();
+    var fileName='CamKet_'+slugName(curData.name||'UNKNOWN')+'_'+dd+mm+yyyy+'.html';
+
+    showProgress(35);
+
+    var printStyle='*{box-sizing:border-box;margin:0;padding:0;}body{font-family:"Times New Roman",serif;color:#000;padding:1.5cm;font-size:13px;line-height:1.65;}.mau-badge{border:1px solid #000;padding:4px 6px;font-size:10px;text-align:center;line-height:1.4;float:right;max-width:140px;}.mau-badge strong{display:block;font-size:11px;}.doc-qh{text-align:center;font-weight:bold;font-size:13px;text-transform:uppercase;margin-top:4px;}.doc-dl{text-align:center;font-weight:bold;font-size:13px;text-decoration:underline;}.doc-title{text-align:center;font-weight:bold;font-size:14px;text-transform:uppercase;margin:12px 0 3px;}.doc-sub{text-align:center;font-size:11px;margin-bottom:11px;}.doc-kinh{text-indent:1.5em;margin-bottom:9px;}.doc-p{text-indent:1.5em;margin-bottom:7px;text-align:justify;}.mst-row{display:flex;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:3px;}.mst-label{white-space:nowrap;padding-left:1.5em;}.mst-cells{display:flex;}.mst-cell{width:22px;height:24px;border:1px solid #000;border-left:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;}.mst-cell:first-child{border-left:1px solid #000;}.mst-gap{width:8px;}.doc-sign{margin-top:14px;text-align:right;}.doc-sign-blank{margin-top:40px;}.doc-note{font-size:11px;margin-top:12px;border-top:1px solid #ddd;padding-top:8px;line-height:1.7;}.calc-tbl{display:flex;flex-wrap:wrap;gap:0;margin-top:4px;justify-content:center;}.calc-tbl span{padding:3px 6px;font-size:10px;font-style:italic;border:0.5px solid #ccc;}.empty-ph{color:#aaa;font-style:italic;}';
+    var fullHtml='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+fileName+'</title><style>'+printStyle+'</style></head><body>'+docHtml+'</body></html>';
+
+    showProgress(55);
+
+    var resp = await fetch(WEBAPP_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ htmlContent: fullHtml, fileName: fileName })
+    });
+
+    showProgress(85);
+
+    var result = await resp.json();
+    showProgress(100);
+    setTimeout(hideProgress, 800);
+
+    document.getElementById('btn-drive').disabled=false;
+    document.getElementById('btn-drive').textContent='☁️ Lưu lên Drive';
+
+    if(result.success){
+      document.getElementById('alert-drive-ok').innerHTML='✅ Đã lưu lên Drive!<br>📄 '+result.fileName+'<br><a href="'+result.folderUrl+'" target="_blank" style="color:#185FA5;">👉 Mở thư mục Drive</a>';
+      document.getElementById('alert-drive-ok').style.display='block';
+    } else {
+      showAlert('drive-err','❌ Lỗi: '+result.error);
+    }
+  }catch(e){
+    hideProgress();
+    document.getElementById('btn-drive').disabled=false;
+    document.getElementById('btn-drive').textContent='☁️ Lưu lên Drive';
+    showAlert('drive-err','❌ Lỗi kết nối: '+e.message+'. Kiểm tra lại kết nối mạng hoặc liên hệ admin.');
+  }
+}
+
+renderMST('');
+</script>
+</body>
+</html>
